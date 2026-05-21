@@ -1,0 +1,264 @@
+body {
+    background: linear-gradient(450deg, #ebf4f5, #b5c6e0);
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    font-family: sans-serif;
+}
+
+/* TASK 1 */
+.loader {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+}
+
+.loader div {
+    width: 15px;
+    height: 15px;
+    background-color: #007bff;
+    border-radius: 50%;
+    animation: loading 1s infinite ease-in-out;
+}
+
+.loader div:nth-child(1) {
+    animation-delay: -0.3s;
+}
+
+.loader div:nth-child(2) {
+    animation-delay: -0.2s;
+}
+
+.loader div:nth-child(3) {
+    animation-delay: -0.1s;
+}
+
+@keyframes loading {
+
+    0%,
+    100% {
+        transform: scale(0.7);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* TASK 2 */
+.product-card {
+    width: 300px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+
+.image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    width: 100%;
+    height: 200px;
+    background-color: #eee;
+
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.overlay-text {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 0;
+}
+
+.product-title {
+    margin: 15px 0;
+    color: #333333;
+    font-size: 20px;
+}
+
+
+.product-btn {
+    background: #007bff;
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transform: translateY(30px);
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+
+
+
+.product-card:hover {
+    transform: rotate(3deg);
+}
+
+
+.product-card:hover .product-img {
+    transform: scale(1.1);
+}
+
+
+.product-card:hover .overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.product-card:hover .product-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+
+
+
+
+/* TASK 3 */
+
+.clock {
+    width: 220px;
+    height: 220px;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    position: relative;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    margin: 40px auto;
+}
+
+
+.number {
+    position: absolute;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    color: #1e293b;
+    font-size: 16px;
+}
+
+
+.num-12 {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.num-3 {
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.num-6 {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.num-9 {
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+.center-dot {
+    width: 10px;
+    height: 10px;
+    background: #1e293b;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    border-radius: 20px;
+}
+
+
+.hour-hand {
+    width: 6px;
+    height: 50px;
+    background: #1e293b;
+    margin-left: -3px;
+    animation: rotateClockwise 43200s infinite linear;
+}
+
+.minute-hand {
+    width: 4px;
+    height: 70px;
+    background: #64748b;
+    margin-left: -2px;
+    animation: rotateClockwise 3600s infinite linear;
+}
+
+.second-hand {
+    width: 2px;
+    height: 80px;
+    background: #ef4444;
+    margin-left: -1px;
+    animation: rotateClockwise 60s infinite linear;
+}
+
+
+@keyframes rotateClockwise {
+    from {
+        transform: rotate(0deg);
+
+    }
+
+    to {
+        transform: rotate(360deg);
+
+    }
+}
